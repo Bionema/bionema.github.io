@@ -4,7 +4,7 @@ const eleventyNavigation = {
 	order: 3
 };
 ---
-# About
+# `[ɡaeˈtaːno manˈdzoːne]`
 
 I have a background in interpreting and translation technology.  
 I am pursuing a PhD at the interface between queer linguistics and computational methods at the Leibniz-Institute for German Language.  
@@ -13,4 +13,3 @@ I am fascinated by different layers of the infrastructure of language, namely:
 - Whose story gets to be told, by which means (medium) and through which words?
 - What do computational methods such as distributional semantics and the Mental Lexicon tell us about the connection between a personal noun and its reference?
 - Can probing tell us if LLMs have an understanding of genericity in their internal representations?
-
