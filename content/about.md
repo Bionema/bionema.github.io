@@ -6,8 +6,9 @@ const eleventyNavigation = {
 ---
 # `[ɡaeˈtaːno manˈdzoːne]`
 
-I have a background in interpreting and translation technology.  
-I am pursuing a PhD at the interface between queer linguistics and computational methods at the Leibniz-Institute for German Language.  
+I have a background translation and language technology.  
+I am pursuing a PhD look going about questions from queer linguistics with computational methods at the Leibniz-Institute for German Language.  
+  
 I am fascinated by different layers of the infrastructure of language, namely:
 
 - Whose story gets to be told, by which means (medium) and through which words?
