@@ -12,9 +12,12 @@
 
 	--background-color: #fdfcf8;
 	--surface-color: #ffffff;
-	--accent-color: #f64809;      /* crisp orange for text/focus */
-	--highlight-color: #f97316;   /* warm orange for active buttons */
-	--highlight-soft: #ffedd5;    /* soft warm peach for hover & IPA badge */
+	--accent-color: #f64809;
+	/* crisp orange for text/focus */
+	--highlight-color: #f97316;
+	/* warm orange for active buttons */
+	--highlight-soft: #ffedd5;
+	/* soft warm peach for hover & IPA badge */
 	--border-color: #15202b;
 
 	--text-color: var(--color-gray-90);
@@ -123,7 +126,8 @@ p:last-child {
 p {
 	line-height: 1.6;
 	text-align: left;
-	display: block; /* Fixed: flex was splitting inline elements like <strong> */
+	display: block;
+	/* Fixed: flex was splitting inline elements like <strong> */
 }
 
 li {
@@ -436,10 +440,13 @@ header {
 }
 
 @keyframes blink {
-	50% { opacity: 0; }
+	50% {
+		opacity: 0;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	*,
 	*::before,
 	*::after {
@@ -635,4 +642,17 @@ header {
 		transform: none;
 		margin-left: 0;
 	}
+}
+
+.github-link {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin: 1rem auto;
+}
+
+.github-link img {
+	width: 34px;
+	height: 34px;
+	display: block;
 }
