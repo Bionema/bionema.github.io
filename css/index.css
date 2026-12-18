@@ -7,10 +7,15 @@
 /* Theme colors */
 :root {
 	--color-gray-20: #e0e0e0;
-	--color-gray-50: #C0C0C0;
+	--color-gray-50: #555555;
 	--color-gray-90: #15202b;
 
-	--background-color: #fff;
+	--background-color: #fdfcf8;
+	--surface-color: #ffffff;
+	--accent-color: #f64809;      /* crisp orange for text/focus */
+	--highlight-color: #f97316;   /* warm orange for active buttons */
+	--highlight-soft: #ffedd5;    /* soft warm peach for hover & IPA badge */
+	--border-color: #15202b;
 
 	--text-color: var(--color-gray-90);
 	--text-color-link: #082840;
@@ -22,22 +27,29 @@
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--color-gray-20: #e0e0e0;
-		--color-gray-50: #C0C0C0;
-		--color-gray-90: #dad8d8;
+		--color-gray-20: #334155;
+		--color-gray-50: #94a3b8;
+		--color-gray-90: #e6edf3;
+
+		--surface-color: #1c2936;
+		--accent-color: #ff7a45;
+		--highlight-color: #c2410c;
+		--highlight-soft: #431407;
+		--border-color: #cbd5e1;
 
 		/* --text-color is assigned to --color-gray-_ above */
-		--text-color-link: #1493fb;
-		--text-color-link-active: #6969f7;
-		--text-color-link-visited: #a6a6f8;
+		--text-color-link: #60b5ff;
+		--text-color-link-active: #9ecfff;
+		--text-color-link-visited: #c4b5fd;
 
 		--background-color: #15202b;
 	}
 }
 
-
 /* Global stylesheet */
-* {
+*,
+*::before,
+*::after {
 	box-sizing: border-box;
 }
 
@@ -88,6 +100,12 @@ img[src$=".svg"] {
 	max-width: none;
 }
 
+.hero-avatar {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
 video,
 iframe {
 	width: 100%;
@@ -103,17 +121,21 @@ p:last-child {
 }
 
 p {
-	line-height: 1.5;
-	text-align: justify;
+	line-height: 1.6;
+	text-align: left; /* avoids awkward rivers/gaps in narrow columns for readability */
+	display: flex;
+	justify-content: center;
+	align-items: center;
 }
 
 li {
-	line-height: 1.5;
-	text-align: justify;
+	line-height: 1.6;
+	text-align: left;
 }
 
 a[href] {
 	color: var(--text-color-link);
+	text-underline-offset: 0.18em;
 }
 
 a[href]:visited {
@@ -123,6 +145,12 @@ a[href]:visited {
 a[href]:hover,
 a[href]:active {
 	color: var(--text-color-link-active);
+}
+
+:is(a, button, summary, [tabindex]):focus-visible {
+	outline: 3px solid var(--accent-color);
+	outline-offset: 2px;
+	border-radius: 0;
 }
 
 main,
@@ -135,25 +163,80 @@ main :first-child {
 }
 
 header {
-	border-bottom: 1px dashed #F75D25;
+	border-bottom: 1.5px solid var(--border-color);
 }
 
 #skip-link {
 	text-decoration: none;
-	background: var(--background-color);
+	background: var(--surface-color);
 	color: var(--text-color);
 	padding: 0.5rem 1rem;
-	border: 1px solid var(--color-gray-90);
-	border-radius: 2px;
+	border: 1.5px solid var(--border-color);
+	border-radius: 0;
 }
 
-/* Prevent visually-hidden skip link fom pushing content around when focused */
+/* Prevent visually-hidden skip link from pushing content around when focused */
 #skip-link.visually-hidden:focus {
 	position: absolute;
 	top: 1rem;
 	left: 1rem;
-	/* Ensure it is positioned on top of everything else when it is shown */
 	z-index: 999;
+}
+
+/* AppLivre-inspired catalog accents */
+.catalog-kicker {
+	font-family: var(--font-family-monospace);
+	font-size: 0.78rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--color-gray-50);
+	margin: 0 0 0.75rem;
+}
+
+.topic-strip {
+	font-family: var(--font-family-monospace);
+	font-size: 0.78rem;
+	border-top: 1.5px solid var(--border-color);
+	border-bottom: 1.5px solid var(--border-color);
+	padding: 0.55rem 0.25rem;
+	text-align: center;
+	margin: 1rem 0 1.25rem;
+}
+
+.ipa-title {
+	font-family: var(--font-family-monospace);
+	font-size: clamp(1.25rem, 4vw, 1.75rem);
+	font-weight: 700;
+	display: table;
+	margin: 0 auto 1rem;
+	text-align: center;
+	background: var(--highlight-soft);
+	color: var(--text-color);
+	border: 1.5px solid var(--border-color);
+	box-shadow: 3px 3px 0 var(--border-color);
+	padding: 0.2rem 0.55rem;
+	border-radius: 0;
+}
+
+.catalog-list {
+	list-style: none;
+	padding: 0;
+	margin: 0.75rem 0 0;
+	border-top: 1.5px solid var(--border-color);
+}
+
+.catalog-list li {
+	display: grid;
+	grid-template-columns: 2.25rem 1fr;
+	gap: 0.75rem;
+	padding: 0.85rem 0;
+	border-bottom: 1.5px solid var(--border-color);
+}
+
+.catalog-list .num {
+	font-family: var(--font-family-monospace);
+	font-weight: 700;
+	color: var(--accent-color);
 }
 
 .links-nextprev {
@@ -190,7 +273,6 @@ code {
 pre:not([class*="language-"]) {
 	margin: .5em 0;
 	line-height: 1.375;
-	/* 22px /16 */
 	-moz-tab-size: var(--syntax-tab-size);
 	-o-tab-size: var(--syntax-tab-size);
 	tab-size: var(--syntax-tab-size);
@@ -221,20 +303,21 @@ header {
 
 .home-link {
 	flex-grow: 1;
-	font-size: 1em;
-	/* 16px /16 */
+	font-family: "Silkscreen", var(--font-family-monospace);
+	font-size: 1.05em;
 	font-weight: 700;
+	letter-spacing: 0.02em;
 }
 
 .home-link:link:not(:hover) {
 	text-decoration: none;
-	color: #F64809;
+	color: var(--accent-color);
 }
 
 /* Nav */
 .nav {
 	display: flex;
-	gap: .5em 1em;
+	gap: .4em .65em;
 	padding: 0;
 	margin: 0;
 	list-style: none;
@@ -244,12 +327,30 @@ header {
 	display: inline-block;
 }
 
-.nav-item a[href]:not(:hover) {
+.nav-item a {
+	display: inline-block;
+	padding: 0.25rem 0.65rem;
+	border: 1.5px solid var(--border-color);
+	border-radius: 0;
+	background: var(--surface-color);
+	color: var(--text-color);
+	font-family: var(--font-family-monospace);
+	font-size: 0.9rem;
+	text-decoration: none;
+}
+
+.nav-item a:hover,
+.nav-item a:focus-visible {
+	background: var(--highlight-soft);
+	box-shadow: 2px 2px 0 var(--border-color);
 	text-decoration: none;
 }
 
 .nav a[href][aria-current="page"] {
-	text-decoration: underline;
+	background: var(--highlight-color);
+	color: #15202b;
+	box-shadow: 2px 2px 0 var(--border-color);
+	text-decoration: none;
 }
 
 /* Posts list */
@@ -280,7 +381,6 @@ header {
 .postlist-date,
 .postlist-item:before {
 	font-size: 0.8125em;
-	/* 13px /16 */
 	color: var(--color-gray-90);
 }
 
@@ -290,7 +390,6 @@ header {
 
 .postlist-link {
 	font-size: 1.1875em;
-	/* 19px /16 */
 	font-weight: 700;
 	flex-basis: calc(100% - 1.5rem);
 	padding-left: .25em;
@@ -329,4 +428,22 @@ header {
 
 .post-metadata time {
 	margin-right: 1em;
+}
+
+.cursor {
+	animation: blink 1.1s step-end infinite;
+}
+
+@keyframes blink {
+	50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
 }
