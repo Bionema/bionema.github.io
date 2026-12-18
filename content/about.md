@@ -4,29 +4,34 @@ const eleventyNavigation = {
 	order: 3
 };
 ---
-<h1 class="ipa-title">
-  <span lang="it" aria-label="Pronounced Gaetano Manzone">[ɡaeˈtaːno manˈdzoːne]</span>
-</h1>
+<div class="about-grid">
 
-<p>
-  I have a background in translation and language technology.
-  I am pursuing a PhD looking at questions from queer linguistics with
-  computational methods at the Leibniz-Institute for German Language.
-</p>
+  <h1 class="ipa-title">
+    <span lang="it" aria-label="Pronounced Gaetano Manzone">[ɡaeˈtaːno manˈdzoːne]</span>
+  </h1>
 
-<p>I am fascinated by different layers of the infrastructure of language, namely:</p>
+  <div class="about-box about-bio">
+    <div class="box-tag">>_ BACKGROUND</div>
+    <p>
+      I hold a Master’s in Terminology and Language Technology from TH Köln,
+      with a background in translation.
+    </p>
+  </div>
 
-<ol class="catalog-list">
-  <li>
-    <span class="num" aria-hidden="true">01</span>
-    <p>Whose story gets to be told, by which means (medium) and through which words?</p>
-  </li>
-  <li>
-    <span class="num" aria-hidden="true">02</span>
-    <p>What do computational methods such as distributional semantics and the Mental Lexicon tell us about the connection between a personal noun and its reference?</p>
-  </li>
-  <li>
-    <span class="num" aria-hidden="true">03</span>
-    <p>Can probing tell us if LLMs have an understanding of genericity in their internal representations?</p>
-  </li>
-</ol>
+  <div class="about-box about-focus">
+    <div class="box-tag orange">>_ PHD</div>
+    <p>
+      Currently pursuing a PhD at the Leibniz-Institute for German Language (IDS Mannheim).
+    </p>
+    <pre class="code-sum"><code><span class="c-comment"># current focus</span>
+focus = <span class="c-str">"queer linguistics"</span> + <span class="c-str">"computational methods"</span></code></pre>
+  </div>
+
+  <div class="about-statement">
+    <span class="cross-corner">+</span>
+    <p>
+		Alongside my PhD, I work with <a href="https://text-plus.org/en/">Text+</a> on AI-based integration of lexical resources (e.g. dictionaries) via MCP. I also contribute to the Federated Content Search (FCS), Text+’s central infrastructure for querying distributed research data.
+    </p>
+  </div>
+
+</div>

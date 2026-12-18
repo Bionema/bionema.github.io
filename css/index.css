@@ -122,10 +122,8 @@ p:last-child {
 
 p {
 	line-height: 1.6;
-	text-align: left; /* avoids awkward rivers/gaps in narrow columns for readability */
-	display: flex;
-	justify-content: center;
-	align-items: center;
+	text-align: left;
+	display: block; /* Fixed: flex was splitting inline elements like <strong> */
 }
 
 li {
@@ -186,6 +184,9 @@ header {
 /* AppLivre-inspired catalog accents */
 .catalog-kicker {
 	font-family: var(--font-family-monospace);
+	display: flex;
+	justify-content: center;
+	align-items: center;
 	font-size: 0.78rem;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
@@ -445,5 +446,193 @@ header {
 		scroll-behavior: auto !important;
 		transition-duration: 0.01ms !important;
 		animation-duration: 0.01ms !important;
+	}
+}
+
+/* --- About page box system --- */
+.about-grid {
+	display: flex;
+	flex-direction: column;
+	gap: 1.75rem;
+	margin-top: 1.5rem;
+}
+
+/* Keep existing IPA banner styling, just ensure it fits */
+.about-grid .ipa-title {
+	align-self: flex-start;
+	margin-bottom: 0.25rem;
+}
+
+/* Chunky bordered boxes */
+.about-box,
+.about-statement,
+.about-layers {
+	position: relative;
+	border: 2px solid var(--border-color);
+	background: var(--surface-color);
+	padding: 1.5rem 1.25rem 1.25rem;
+	box-shadow: 4px 4px 0 var(--border-color);
+}
+
+/* Slight collage offset on the focus box */
+.about-focus {
+	margin-left: auto;
+	width: min(100%, 85%);
+	transform: rotate(0.5deg);
+}
+
+/* Monospace label tab overlapping the top border */
+.box-tag {
+	position: absolute;
+	top: -0.85rem;
+	left: 1rem;
+	background: var(--surface-color);
+	color: var(--text-color);
+	border: 2px solid var(--border-color);
+	padding: 0.1rem 0.5rem;
+	font-family: "Silkscreen", var(--font-family-monospace);
+	font-size: 0.75rem;
+	letter-spacing: 0.03em;
+	box-shadow: 2px 2px 0 var(--border-color);
+}
+
+.box-tag.orange {
+	background: var(--highlight-color);
+	color: #15202b;
+}
+
+/* Text inside boxes */
+.about-box p {
+	margin: 0.35rem 0 0;
+	display: block;
+}
+
+.about-box .muted {
+	font-family: var(--font-family-monospace);
+	font-size: 0.85rem;
+	opacity: 0.75;
+}
+
+.cross {
+	display: inline-block;
+	color: var(--accent-color);
+	font-weight: bold;
+	margin: 0 0.15rem;
+}
+
+/* Python-style sum block inside the PhD box */
+.code-sum {
+	margin: 1rem 0 0;
+	padding: 0.75rem 0.9rem;
+	background: #15202b;
+	color: #e8dcc8;
+	border: 2px solid var(--border-color);
+	box-shadow: 2px 2px 0 var(--border-color);
+	font-family: var(--font-family-monospace);
+	font-size: 0.85rem;
+	line-height: 1.5;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	display: block;
+}
+
+.code-sum code {
+	word-break: normal;
+	white-space: pre-wrap;
+	display: block;
+}
+
+.code-sum .c-comment {
+	color: #94a3b8;
+}
+
+.code-sum .c-str {
+	color: var(--highlight-color);
+}
+
+/* Manifesto / statement box */
+.about-statement {
+	background: var(--highlight-soft);
+	border-style: dashed;
+	border-width: 2px;
+	box-shadow: none;
+	padding: 1.25rem;
+	font-style: italic;
+	position: relative;
+}
+
+.about-statement p {
+	margin: 0;
+	font-size: 1.05rem;
+	display: block;
+}
+
+.about-statement strong,
+.about-statement em {
+	display: inline;
+	float: none;
+	font-weight: 700;
+}
+
+.cross-corner {
+	position: absolute;
+	top: 0.25rem;
+	right: 0.6rem;
+	color: var(--accent-color);
+	font-family: var(--font-family-monospace);
+	font-weight: bold;
+}
+
+/* Layers section */
+.layer-heading {
+	font-family: "Silkscreen", var(--font-family-monospace);
+	font-size: 0.85rem;
+	margin-bottom: 1rem;
+	padding-bottom: 0.5rem;
+	border-bottom: 2px solid var(--border-color);
+}
+
+.layer-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 1rem;
+}
+
+.layer-box {
+	border: 2px solid var(--border-color);
+	background: var(--surface-color);
+	padding: 0.85rem;
+	position: relative;
+	box-shadow: 3px 3px 0 var(--border-color);
+}
+
+.layer-box .num {
+	font-family: "Silkscreen", var(--font-family-monospace);
+	color: var(--accent-color);
+	font-size: 0.8rem;
+	display: block;
+	margin-bottom: 0.25rem;
+}
+
+.layer-box h2 {
+	font-family: "Silkscreen", var(--font-family-monospace);
+	font-size: 0.9rem;
+	margin: 0 0 0.4rem;
+	letter-spacing: 0.04em;
+}
+
+.layer-box p {
+	margin: 0;
+	font-size: 0.9rem;
+	line-height: 1.4;
+	display: block;
+}
+
+/* Mobile tightening */
+@media (max-width: 600px) {
+	.about-focus {
+		width: 100%;
+		transform: none;
+		margin-left: 0;
 	}
 }
